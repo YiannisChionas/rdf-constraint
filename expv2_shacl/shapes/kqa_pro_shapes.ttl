@@ -1,0 +1,64 @@
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix kqa:  <http://example.org/kqa/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# ---------------------------------------------------------------------------
+# SHACL shapes for the KQA Pro knowledge graph (kb.json), used by both
+# expv2-1_tog_kqapro and expv2-2_rog_kqapro to validate the subgraphs their
+# ToG/RoG pipelines actually retrieve from the graph during a run.
+#
+# Unlike shacl_poc/shapes/gene_shapes.ttl (Hetionet), KQA Pro/Wikidata has no
+# declared, fixed metagraph (no small list of relations with documented
+# domain/range, the way Hetionet's CtD/CbG/DaG/GiG are). It has hundreds of
+# free-form Wikidata-style predicate names with no published domain/range
+# table. So these shapes are intentionally narrower than the Hetionet ones:
+# they check only what IS documented about kb.json's own format (see the
+# dataset card at huggingface.co/datasets/drt/kqa_pro, "Additional
+# Information" section) — not invented per-predicate domain/range rules.
+#
+# What we validate here is specifically the RETRIEVED SUBGRAPHS our own
+# src/kb.py + src/tog.py / src/rog.py produce during a run (entity nodes +
+# relation edges), not the full 415K-edge kb.json itself.
+# ---------------------------------------------------------------------------
+
+kqa:EntityShape
+    a sh:NodeShape ;
+    sh:targetClass kqa:Entity ;
+    rdfs:comment "A node retrieved from kb.json's 'entities' (or 'concepts') map. Documented format: each entity/concept has exactly one 'name' string (see dataset card)." ;
+
+    sh:property [
+        sh:path rdfs:label ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:message "Every retrieved node must have exactly one rdfs:label (kb.json's 'name' field) — more than one usually means the same entity got merged under one URI with two different name spellings across questions." ;
+    ] ;
+
+    sh:property [
+        sh:path rdfs:label ;
+        sh:minLength 1 ;
+        sh:message "rdfs:label must not be an empty string." ;
+    ] .
+
+# Every relation subject/object our pipeline follows must itself be a node
+# we resolved a name for (referential integrity — a relation should never
+# point at something we never looked up). sh:class on kqa:relation's value
+# would require declaring every single predicate name as a sub-property,
+# which isn't practical for an open, undeclared relation vocabulary; instead
+# we check this generically via SPARQL: any node that appears as subject or
+# object of *any* triple in the kqa: namespace must have rdf:type kqa:Entity.
+kqa:ReferencedNodeShape
+    a sh:NodeShape ;
+    sh:target [
+        a sh:SPARQLTarget ;
+        sh:select """
+            SELECT ?this WHERE {
+                { ?this ?p ?o . FILTER(STRSTARTS(STR(?p), "http://example.org/kqa/")) }
+                UNION
+                { ?s ?p ?this . FILTER(STRSTARTS(STR(?p), "http://example.org/kqa/")) }
+            }
+        """ ;
+    ] ;
+    sh:class kqa:Entity ;
+    sh:message "Every node that is a subject or object of a kqa: relation must be a declared kqa:Entity (have rdf:type + a label) — a dangling reference means our retrieval code added an edge to a node it never resolved a name for." .
