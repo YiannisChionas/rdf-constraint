@@ -1,0 +1,36 @@
+Device: cuda
+Loading KB + trained GNN + vocabs ...
+Running GNN-RAG on 30 questions ...
+[1/30] EM=False F1=0.00 | Which person who did not die in 30 BC is identified by ISNI 0000 0000 
+[2/30] EM=False F1=0.00 | How many US cities have the demonym Angeleno or have a founding year b
+[3/30] EM=True F1=1.00 | Is the Twitter username of a person, who is the presenter of  American
+[4/30] EM=False F1=0.00 | What number of unitary states have an inflation rate higher than the 6
+[5/30] EM=False F1=0.00 | Was Bolt (the one whose Nintendo GameID is RLUR4Q) not published in Eu
+[6/30] EM=False F1=0.00 | how many philosophy belong to either the work field of Arthur Schopenh
+[7/30] EM=True F1=1.00 | What is the one with the larger duration, In the Name of the King or T
+[8/30] EM=False F1=0.00 | For the animated-feature film that has Chris Evans (the one that was b
+[9/30] EM=False F1=0.00 | Which has less cost, Seven Psychopaths or Home Alone starring Hope Dav
+[10/30] EM=False F1=0.00 | How many names given to females match the name given to Helen Hunt or 
+[11/30] EM=False F1=0.40 | What national association football team is located in Belgium?
+[12/30] EM=True F1=1.00 | Was the association football club with the website of http://www.uniao
+[13/30] EM=False F1=0.00 | How many rivers are not 59.6 km long?
+[14/30] EM=False F1=0.00 | What was the work that Laurence Mark was nominated for the Academy Awa
+[15/30] EM=True F1=1.00 | Regarding Chester—which is the HQ site of Philadelphia Union—what's th
+[16/30] EM=False F1=0.00 | Since when has Harare been the twinned administrative body of Munich (
+[17/30] EM=True F1=1.00 | Which has lower elevation above sea level, Zürich or Luxembourg whose 
+[18/30] EM=False F1=0.50 | Does El Paso County (whose FIPS 6-4 for US counties is 08041) or Nye C
+[19/30] EM=True F1=1.00 | Who has more children, Jon Favreau, who began his career in 1992, or W
+[20/30] EM=True F1=1.00 | Does Yiddish or Dutch (whose GOST 7.75–97 code is нид 495) have more s
+[21/30] EM=False F1=0.00 | How many crimes are in country of France or have Iconclass notation 44
+[22/30] EM=True F1=1.00 | Is the Munzinger IBA of the person that lives in the Cork the same as 
+[23/30] EM=True F1=1.00 | How is John Bailey (the one whose CANTIC-ID is a11706788) connected to
+[24/30] EM=False F1=0.00 | Who is taller, Stevie Nicks or Tim Robbins?
+[25/30] EM=True F1=1.00 | Was the person with ISNI 0000 0001 1953 270X born after 1942?
+[26/30] EM=False F1=0.00 | How is How I Met Your Mother related to Ernie Hudson?
+[27/30] EM=False F1=0.00 | How many non-metro district comprise an enclave within Woking (the one
+[28/30] EM=False F1=0.00 | What is the determination method of 79, the ranking of the national as
+[29/30] EM=True F1=1.00 | What is the connection between Akshay Kumar to Amritsar?
+[30/30] EM=True F1=1.00 | Is The Adventures of Pluto Nash or The Rose the longer work?
+
+EM=0.400  F1=0.430  grounded=26/30  (6s)
+Wrote results to C:\Users\yiann\Code\mphil\RDF\expv2-3_gnnrag_kqapro\runs\20261201_095924

@@ -1,0 +1,49 @@
+Device: cuda (NVIDIA GeForce RTX 5070 Ti)
+Loading KB + cached examples ...
+  24084 train, 500 dev examples
+  vocab sizes: 16960 entities, 691 relations, 7999 words
+
+Training 3 epoch(s) on 24084 examples ...
+  step 2000 | epoch 1 | avg train loss (last 2000): 0.0263 | 26s elapsed
+  step 4000 | epoch 1 | avg train loss (last 2000): 0.0202 | 44s elapsed
+  step 6000 | epoch 1 | avg train loss (last 2000): 0.0208 | 61s elapsed
+  step 8000 | epoch 1 | avg train loss (last 2000): 0.0184 | 79s elapsed
+  step 10000 | epoch 1 | avg train loss (last 2000): 0.0173 | 96s elapsed
+  step 12000 | epoch 1 | avg train loss (last 2000): 0.0186 | 115s elapsed
+  step 14000 | epoch 1 | avg train loss (last 2000): 0.0168 | 132s elapsed
+  step 16000 | epoch 1 | avg train loss (last 2000): 0.0175 | 150s elapsed
+  step 18000 | epoch 1 | avg train loss (last 2000): 0.0176 | 168s elapsed
+  step 20000 | epoch 1 | avg train loss (last 2000): 0.0167 | 185s elapsed
+  step 22000 | epoch 1 | avg train loss (last 2000): 0.0168 | 203s elapsed
+  step 24000 | epoch 1 | avg train loss (last 2000): 0.0154 | 221s elapsed
+-- epoch 1 done in 223s | dev loss: 0.0153
+  step 26000 | epoch 2 | avg train loss (last 2000): 0.0148 | 241s elapsed
+  step 28000 | epoch 2 | avg train loss (last 2000): 0.0147 | 258s elapsed
+  step 30000 | epoch 2 | avg train loss (last 2000): 0.0156 | 275s elapsed
+  step 32000 | epoch 2 | avg train loss (last 2000): 0.0158 | 294s elapsed
+  step 34000 | epoch 2 | avg train loss (last 2000): 0.0152 | 311s elapsed
+  step 36000 | epoch 2 | avg train loss (last 2000): 0.0143 | 329s elapsed
+  step 38000 | epoch 2 | avg train loss (last 2000): 0.0152 | 346s elapsed
+  step 40000 | epoch 2 | avg train loss (last 2000): 0.0150 | 364s elapsed
+  step 42000 | epoch 2 | avg train loss (last 2000): 0.0149 | 382s elapsed
+  step 44000 | epoch 2 | avg train loss (last 2000): 0.0148 | 399s elapsed
+  step 46000 | epoch 2 | avg train loss (last 2000): 0.0143 | 418s elapsed
+  step 48000 | epoch 2 | avg train loss (last 2000): 0.0155 | 435s elapsed
+-- epoch 2 done in 215s | dev loss: 0.0145
+  step 50000 | epoch 3 | avg train loss (last 2000): 0.0144 | 454s elapsed
+  step 52000 | epoch 3 | avg train loss (last 2000): 0.0132 | 471s elapsed
+  step 54000 | epoch 3 | avg train loss (last 2000): 0.0137 | 489s elapsed
+  step 56000 | epoch 3 | avg train loss (last 2000): 0.0139 | 507s elapsed
+  step 58000 | epoch 3 | avg train loss (last 2000): 0.0136 | 525s elapsed
+  step 60000 | epoch 3 | avg train loss (last 2000): 0.0139 | 541s elapsed
+  step 62000 | epoch 3 | avg train loss (last 2000): 0.0143 | 559s elapsed
+  step 64000 | epoch 3 | avg train loss (last 2000): 0.0141 | 575s elapsed
+  step 66000 | epoch 3 | avg train loss (last 2000): 0.0135 | 593s elapsed
+  step 68000 | epoch 3 | avg train loss (last 2000): 0.0136 | 611s elapsed
+  step 70000 | epoch 3 | avg train loss (last 2000): 0.0147 | 629s elapsed
+  step 72000 | epoch 3 | avg train loss (last 2000): 0.0144 | 647s elapsed
+-- epoch 3 done in 213s | dev loss: 0.0143
+
+Training finished in 651s (10.8 min), 72252 total steps
+Saved checkpoint to C:\Users\yiann\Code\mphil\RDF\expv2-3_gnnrag_kqapro\checkpoints\gnn.pt
+Saved vocabs to C:\Users\yiann\Code\mphil\RDF\expv2-3_gnnrag_kqapro\checkpoints\vocab.json

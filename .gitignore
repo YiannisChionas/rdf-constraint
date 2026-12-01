@@ -15,3 +15,8 @@ Thumbs.db
 
 # Downloaded third-party datasets (re-downloadable, not our data)
 expv2-1_tog_kqapro/data/*.json
+
+# Regenerable GNN-RAG training artifacts (re-run data_prep.py/train.py to rebuild — not our data)
+expv2-3_gnnrag_kqapro/runs/train_examples.jsonl
+expv2-3_gnnrag_kqapro/runs/mini_cache.jsonl
+expv2-3_gnnrag_kqapro/checkpoints/
